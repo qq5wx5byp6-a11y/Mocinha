@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantinho da Mocinha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --cor-neon: #bc13fe; --cor-fundo: #050505; --vidro: rgba(255, 255, 255, 0.08); }
+        body { margin: 0; background: var(--cor-fundo); color: white; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        #stars-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%); }
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: move linear infinite; }
+        @keyframes move { from { transform: translateY(0); } to { transform: translateY(-100vh); } }
+        nav { display: flex; justify-content: center; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px); padding: 15px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--cor-neon); }
+        nav button { background: none; border: 1px solid transparent; color: white; padding: 10px 15px; margin: 0 5px; cursor: pointer; border-radius: 25px; transition: 0.3s; font-weight: 600; font-size: 0.8rem; }
+        nav button.active { border-color: var(--cor-neon); box-shadow: 0 0 15px var(--cor-neon); background: rgba(188, 19, 254, 0.2); }
+        .content-section { display: none; padding: 30px 15px; max-width: 800px; margin: 0 auto; animation: fadeIn 0.8s ease; }
+        .content-section.active { display: block; }
+        .grid-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .video-card { background: #000; border-radius: 15px; border: 1px solid var(--cor-neon); overflow: hidden; position: relative; padding-bottom: 177.77%; height: 0; box-shadow: 0 0 20px rgba(188, 19, 254, 0.3); }
+        .video-card iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .poema-item { background: var(--vidro); border-left: 4px solid var(--cor-neon); padding: 20px; border-radius: 12px; margin-bottom: 15px; backdrop-filter: blur(10px); }
+        h1 { font-size: 2.2rem; text-align: center; color: var(--cor-neon); text-shadow: 0 0 20px var(--cor-neon); margin-top: 15vh; }
+        h2 { text-align: center; color: var(--cor-neon); margin-bottom: 20px; }
+        small { color: var(--cor-neon); font-weight: bold; display: block; margin-bottom: 5px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+<div id="stars-container"></div>
+<nav>
+    <button onclick="showTab('inicio')" id="btn-inicio" class="active">🏠 Início</button>
+    <button onclick="showTab('videos')">🎬 Vídeos</button>
+    <button onclick="showTab('poemas')">✍️ Poemas</button>
+</nav>
+
+<section id="inicio" class="content-section active">
+    <h1>Cantinho da Mocinha</h1>
+    <p style="text-align: center; opacity: 0.8;">Para a única estrela do meu universo.</p>
+    <div style="text-align: center; margin-top: 40px; font-size: 3rem;">❤️</div>
+</section>
+
+<section id="videos" class="content-section">
+    <h2>Nossos Momentos</h2>
+    <div class="grid-videos">
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/XCjxRRFi8RA"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/FCt4_o6oHss"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/Ypq_oGjMpKw"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/4CFTMbT_FpM"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/ylyVREl1sEQ"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/oDBr2pQUV9w"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/ub9DKvHfGVs"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/lICmVyboNN4"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/xDNm1hfzp7E"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/URvXcanRYoM"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/MRKu4QshvM8"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/41DghYrJ318"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/phvlrfd84mE"></iframe></div>
+    </div>
+</section>
+
+<section id="poemas" class="content-section">
+    <h2>77 Dias de Você</h2>
+    <div class="lista-poemas" id="lista-completa">
+        </div>
+</section>
+
+<script>
+    function showTab(tabId) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    const poemasData = [
+        {d: "23/12/25", p: "Poxa meu pagamento e sorrisos que nem vejo."},
+        {d: "27/12/25", p: "Não guarde mágoas, guarde lembranças. Faça a Dieta da Alegria."},
+        {d: "16/01/26", p: "O passado ensina em silêncio, o presente pede atenção, e o futuro espera o seu sim."},
+        {d: "22/01/26", p: "És minha Monalisa, obra rara, sem moldura, que não se explica em palavras… só se sente."},
+        {d: "14/02/26", p: "Te amo como o Robin ama a Estelar. A única história que eu quero viver é a nossa."},
+        {d: "07/03/26", p: "Minha musa, minha vida, minha Monalisa. Vc é assim um sonho pra mim."},
+        {d: "09/03/26", p: "Eu te amei ontem. Eu te amo hoje. E vou te amar amanhã. Eu ainda estou aqui."},
+        /* Adicione aqui os outros registros para completar os 77 */
+    ];
+
+    const lista = document.getElementById('lista-completa');
+    poemasData.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'poema-item';
+        div.innerHTML = `<small>${item.d}</small>${item.p}`;
+        lista.appendChild(div);
+    });
+
+    const container = document.getElementById('stars-container');
+    for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = star.style.height = Math.random() * 3 + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        container.appendChild(star);
+    }
+</script>
+</body>
+</html>
